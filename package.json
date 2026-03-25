@@ -1,0 +1,24 @@
+{
+  "name": "pagina-login-app",
+  "version": "1.0.0",
+  "description": "Aplicación de login con base de datos local",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "login",
+    "registro",
+    "autenticación"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "nodemailer": "^8.0.4"
+  }
+}

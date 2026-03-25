@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mi Aplicación</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1>Mi Aplicación</h1>
+            <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-wrapper">
+            <div class="welcome-section">
+                <h1>¡Bienvenido, <span id="user-name">Usuario</span>!</h1>
+                <p id="user-email" class="user-email">email@ejemplo.com</p>
+                <p class="subtitle">Has iniciado sesión exitosamente</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h2>Mi Perfil</h2>
+                    <p>Ver y editar tu información personal</p>
+                    <button class="btn btn-feature" onclick="goToPage('profile')">Ir al Perfil</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h2>Cambiar Contraseña</h2>
+                    <p>Actualiza tu contraseña de forma segura</p>
+                    <button class="btn btn-feature" onclick="goToPage('change-password')">Cambiar Contraseña</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h2>Configuración</h2>
+                    <p>Ajusta las preferencias de tu cuenta</p>
+                    <button class="btn btn-feature" onclick="goToPage('settings')">Configuración</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h2>Estadísticas</h2>
+                    <p>Mira tus estadísticas y actividad</p>
+                    <button class="btn btn-feature" onclick="goToPage('stats')">Ver Estadísticas</button>
+                </div>
+            </div>
+
+            <!-- Sección de Perfil -->
+            <div id="profile-section" class="section" style="display: none;">
+                <h2>Mi Perfil</h2>
+                <div class="profile-info">
+                    <p><strong>Nombre:</strong> <span id="profile-name">usuario@ejemplo.com</span></p>
+                    <p><strong>Email:</strong> <span id="profile-email">usuario@ejemplo.com</span></p>
+                    <p><strong>Miembro desde:</strong> <span id="profile-date">-</span></p>
+                </div>
+                <button class="btn btn-primary" onclick="backToDashboard()">Volver al Dashboard</button>
+            </div>
+
+            <!-- Sección de Cambiar Contraseña -->
+            <div id="change-password-section" class="section" style="display: none;">
+                <h2>Cambiar Contraseña</h2>
+                <form id="change-password-form">
+                    <div class="form-group">
+                        <label for="old-password">Contraseña Actual</label>
+                        <input type="password" id="old-password" required>
+                        <span class="error-message" id="old-password-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-password">Nueva Contraseña</label>
+                        <input type="password" id="new-password" required>
+                        <span class="error-message" id="new-password-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-new-password">Confirmar Nueva Contraseña</label>
+                        <input type="password" id="confirm-new-password" required>
+                        <span class="error-message" id="confirm-new-password-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+                    <button type="button" class="btn btn-secondary" onclick="backToDashboard()">Cancelar</button>
+                </form>
+                <div id="password-success" class="success-message" style="display: none;">
+                    ✓ Contraseña actualizada exitosamente
+                </div>
+            </div>
+
+            <!-- Sección de Configuración -->
+            <div id="settings-section" class="section" style="display: none;">
+                <h2>Configuración</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div>
+                            <h3>Notificaciones por Email</h3>
+                            <p>Recibe notificaciones importantes en tu email</p>
+                        </div>
+                        <input type="checkbox" class="toggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <h3>Tema Oscuro</h3>
+                            <p>Activa el modo oscuro para la interfaz</p>
+                        </div>
+                        <input type="checkbox" class="toggle">
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <h3>Dos Factores</h3>
+                            <p>Aumenta la seguridad de tu cuenta</p>
+                        </div>
+                        <input type="checkbox" class="toggle">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="backToDashboard()">Volver al Dashboard</button>
+            </div>
+
+            <!-- Sección de Estadísticas -->
+            <div id="stats-section" class="section" style="display: none;">
+                <h2>Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-login-count">0</div>
+                        <div class="stat-label">Inicios de Sesión</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Dispositivos Conectados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Cambios de Contraseña</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-account-age">0</div>
+                        <div class="stat-label">Días Activo</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="backToDashboard()">Volver al Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
